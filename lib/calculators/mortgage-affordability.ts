@@ -44,39 +44,44 @@ function getCMHCPremiumRate(downPaymentPercent: number): number {
 }
 
 /**
+ * Canadian periodic (monthly) rate. Canadian fixed mortgages compound
+ * SEMI-ANNUALLY, not monthly — so the periodic rate is NOT annualRate/12.
+ * i = (1 + annualRate/2)^(1/6) − 1.  Using annualRate/12 overstates the payment.
+ * `annualRate` here is a percentage (e.g. 6.5), so convert to a fraction first.
+ */
+function caPeriodicRate(annualRate: number): number {
+  const r = annualRate / 100;
+  return Math.pow(1 + r / 2, 1 / 6) - 1;
+}
+
+/**
  * Calculate monthly mortgage payment using standard amortization formula.
- * PMT = P * [r(1+r)^n] / [(1+r)^n - 1]
+ * PMT = P * [i(1+i)^n] / [(1+i)^n - 1], with semi-annual-derived periodic rate i.
  */
 function calculateMonthlyPayment(
   principal: number,
   annualRate: number,
   amortizationYears: number
 ): number {
-  const monthlyRate = annualRate / 100 / 12;
+  const i = caPeriodicRate(annualRate);
   const n = amortizationYears * 12;
-  if (monthlyRate === 0) return principal / n;
-  return (
-    (principal * (monthlyRate * Math.pow(1 + monthlyRate, n))) /
-    (Math.pow(1 + monthlyRate, n) - 1)
-  );
+  if (i === 0) return principal / n;
+  return (principal * (i * Math.pow(1 + i, n))) / (Math.pow(1 + i, n) - 1);
 }
 
 /**
  * Calculate max loan amount given a monthly payment, rate, and amortization.
- * PV = PMT * [(1 - (1+r)^-n) / r]
+ * PV = PMT * [(1 - (1+i)^-n) / i], with semi-annual-derived periodic rate i.
  */
 function calculateMaxLoan(
   monthlyPayment: number,
   annualRate: number,
   amortizationYears: number
 ): number {
-  const monthlyRate = annualRate / 100 / 12;
+  const i = caPeriodicRate(annualRate);
   const n = amortizationYears * 12;
-  if (monthlyRate === 0) return monthlyPayment * n;
-  return (
-    monthlyPayment *
-    ((1 - Math.pow(1 + monthlyRate, -n)) / monthlyRate)
-  );
+  if (i === 0) return monthlyPayment * n;
+  return monthlyPayment * ((1 - Math.pow(1 + i, -n)) / i);
 }
 
 export function calculateMortgageAffordability(
