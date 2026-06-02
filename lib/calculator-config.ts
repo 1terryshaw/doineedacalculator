@@ -31,7 +31,7 @@ const calculatorConfig = {
       slug: "mortgage-affordability",
       title: "Mortgage Affordability",
       description:
-        "Find out how much house you can afford with Canadian stress-test math.",
+        "Find out how much house you can afford with CMHC stress-test math.",
       icon: "Home",
       live: true,
     },
@@ -91,7 +91,7 @@ const calculatorConfig = {
     {
       name: "Find a Mortgage Broker",
       url: "https://findmymortgagebroker.ca",
-      description: "Compare mortgage brokers across Canada.",
+      description: "Compare mortgage brokers near you.",
     },
   ] as CrossReferral[],
 
@@ -107,9 +107,9 @@ const calculatorConfig = {
       icon: "Zap",
     },
     {
-      title: "Canadian-First",
+      title: "Rules-First",
       description:
-        "Built for Canadian rules — CMHC, stress tests, provincial taxes.",
+        "Built for the rules that matter — CMHC, stress tests, provincial taxes.",
       icon: "MapPin",
     },
   ],

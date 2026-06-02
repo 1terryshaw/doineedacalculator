@@ -80,7 +80,7 @@ export default function HomePage() {
               &#10003; No Sign-Up Required
             </span>
             <span className="flex items-center gap-1.5">
-              &#10003; Canadian Math
+              &#10003; CMHC Math
             </span>
           </div>
         </div>
