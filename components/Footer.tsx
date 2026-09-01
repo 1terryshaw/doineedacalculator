@@ -56,9 +56,14 @@ export default function Footer() {
 
           <div>
             <h4 className="text-white font-semibold mb-4">
-              Related Resources
+              Related Directories
             </h4>
             <ul className="space-y-2 text-sm">
+              <li>
+                <a href="https://doineedapro.com/directories" target="_blank" rel="noopener noreferrer" className="font-medium hover:text-white transition-colors">
+                  Browse all directories &rarr;
+                </a>
+              </li>
               {calculatorConfig.crossReferrals.map((ref) => (
                 <li key={ref.name}>
                   <a
