@@ -65,7 +65,7 @@ export default function HomePage() {
             className="animate-fade-up"
             style={{ animationDelay: "0.2s" }}
           >
-            <Link
+            <Link prefetch={false}
               href="/mortgage-affordability"
               className="inline-block px-8 py-3 rounded-lg font-semibold text-blue-900 bg-white hover:bg-blue-50 transition-colors shadow-lg"
             >
