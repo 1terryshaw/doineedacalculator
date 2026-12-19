@@ -27,7 +27,7 @@ export default function Footer() {
                 .filter((c) => c.live)
                 .map((c) => (
                   <li key={c.slug}>
-                    <Link
+                    <Link prefetch={false}
                       href={`/${c.slug}`}
                       className="hover:text-white transition-colors"
                     >
@@ -36,7 +36,7 @@ export default function Footer() {
                   </li>
                 ))}
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/terms"
                   className="hover:text-white transition-colors"
                 >
@@ -44,7 +44,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/privacy"
                   className="hover:text-white transition-colors"
                 >
